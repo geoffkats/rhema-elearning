@@ -1,0 +1,36 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\Assessment;
+use App\Models\Course;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends Factory<Assessment>
+ */
+class AssessmentFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            'course_id' => Course::factory(),
+            'created_by' => User::factory(),
+            'kind' => 'quiz',
+            'title' => fake()->sentence(4),
+            'instructions' => fake()->sentence(),
+            'duration_minutes' => 30,
+            'pass_percent' => 50,
+            'attempts_allowed' => 2,
+            'randomize_questions' => false,
+            'show_feedback' => true,
+            'is_published' => true,
+        ];
+    }
+}

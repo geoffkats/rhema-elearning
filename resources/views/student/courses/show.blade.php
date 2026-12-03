@@ -1,0 +1,10 @@
+@extends('layouts.portal')
+@section('title', $course->title.' — My learning')
+@section('workspace-title', 'Course details')
+@section('content')
+<section class="dashboard-wrap"><a class="back-link back-link-dark" href="{{ route('student.dashboard') }}">← My learning</a><div class="course-learning-heading"><div><p class="eyebrow">{{ $course->level }} · {{ $course->duration_label ?: 'Online learning' }}</p><h1>{{ $course->title }}</h1><p>{{ $course->summary }}</p></div><div class="learning-stat"><strong>{{ count($completedLessonIds) }}</strong><span>lessons complete</span></div></div><div class="learning-outline">@forelse($course->modules as $module)<section class="learning-module"><div class="learning-module-heading"><span class="module-index">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span><div><h2>{{ $module->title }}</h2><p>{{ $module->description }}</p></div></div>@foreach($module->lessons as $lesson)<a class="lesson-row" href="{{ route('student.lessons.show', [$course, $lesson]) }}"><span class="lesson-play">{{ in_array($lesson->id, $completedLessonIds) ? '✓' : '▶' }}</span><span class="lesson-row-copy"><strong>{{ $lesson->title }}</strong><small>{{ $lesson->duration_minutes ? $lesson->duration_minutes.' min' : 'Study lesson' }}</small></span><span class="lesson-row-action">{{ in_array($lesson->id, $completedLessonIds) ? 'Complete' : 'Open' }} →</span></a>@endforeach</section>@empty<div class="empty-state"><h2>Course lessons are coming soon.</h2><p>The college is preparing the course materials for this learning space.</p></div>@endforelse</div>
+    @if($upcomingModules->isNotEmpty())<section class="release-schedule"><p class="eyebrow">Your study timeline</p><h2>Upcoming modules</h2><div>@foreach($upcomingModules as $upcomingModule)<article><span class="release-lock" aria-hidden="true">⌑</span><div><strong>{{ $upcomingModule->title }}</strong><small>{{ $upcomingModule->available_at->format('l, j F Y · g:i A') }}</small></div><span class="release-badge">Opens soon</span></article>@endforeach</div></section>@endif
+    @include('student.course-extras')
+    @include('student.certificate-card')
+</section>
+@endsection

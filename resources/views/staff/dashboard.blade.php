@@ -1,0 +1,13 @@
+@extends('layouts.portal')
+@section('title', 'Staff workspace — Rhema Bible College')
+@section('workspace-title', 'Staff overview')
+@section('content')
+<section class="portal-page">
+    <header class="portal-heading"><div><p class="eyebrow">College operations</p><h1>Staff workspace</h1><p>Welcome, {{ auth()->user()->name }}. Build courses, prepare assessments and support your learners.</p></div><div class="builder-actions"><a class="button button-light" href="{{ route('courses.index') }}">Public catalogue <span aria-hidden="true">↗</span></a><a class="button" href="{{ route('staff.courses.create') }}">＋ Create course</a></div></header>
+    @if($pendingAssignmentReviews > 0)<a class="assignment-inbox-notice" href="{{ route('staff.assignments.index') }}"><span><strong>{{ $pendingAssignmentReviews }} student submission{{ $pendingAssignmentReviews === 1 ? '' : 's' }} waiting for feedback</strong><small>Review written work and return grades and guidance.</small></span><b>Open review inbox →</b></a>@endif
+    <div class="portal-shortcuts"><a href="{{ route('staff.questions.index') }}"><span>01</span><strong>Question bank</strong><small>Build a reusable library of Bible study questions</small><b>→</b></a><a href="{{ route('staff.assessments.index') }}"><span>02</span><strong>Quizzes and exams</strong><small>Assemble questions, set time limits and review results</small><b>→</b></a><a href="{{ route('staff.grading.index') }}"><span>03</span><strong>Written response grading</strong><small>Review and give feedback on student work</small><b>→</b></a></div>
+    <section class="portal-panel"><div class="portal-panel-heading"><div><p class="eyebrow">Teaching catalogue</p><h2>Courses</h2><p>Course visibility and enrolment overview.</p></div><span class="portal-count">{{ $courses->count() }} courses</span></div>
+        @forelse($courses as $course)<article class="portal-course-row"><span class="portal-course-mark">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span><div><h3>{{ $course->title }}</h3><p>{{ $course->modules_count }} modules · {{ $course->enrollments_count }} learners</p></div><span class="portal-status {{ $course->is_published ? 'is-published' : '' }}">{{ $course->is_published ? 'Published' : 'Draft' }}</span><a class="text-link-green" href="{{ route('staff.courses.edit', $course) }}">Manage →</a>@if($course->is_published)<a class="text-link-green" href="{{ route('courses.show', $course) }}">Preview ↗</a>@endif</article>@empty<div class="portal-empty"><h3>No courses have been added yet</h3><p>Create a course, then add its modules, lessons, assessments and announcements.</p><a class="button" href="{{ route('staff.courses.create') }}">Create course</a></div>@endforelse
+    </section>
+</section>
+@endsection
